@@ -9,14 +9,16 @@ const Conf = require('conf');
 
 const config = new Conf({projectName: 'cash-cli'});
 
+const apiName = config.get('apiName') || 'exchangeRates';
+
 // Get a list of available currencies, based on API source
-const currencies = require(`../lib/${config.get('apiName') || 'exchangeRates'}.json`);
+const currencies = require(`../lib/${apiName}.json`);
 
 // Cache API response for 10 minutes
 const memGot = mem(got, {maxAge: 600000});
 
-// API Source
-const API = config.get('apiSource') || 'https://api.exchangeratesapi.io/latest';
+// API Source (for the default one, ignore the stored URL: older versions saved an address that no longer works)
+const API = apiName === 'exchangeRates' ? 'https://allratestoday.com/api/compat/exchangeratesapi/latest' : config.get('apiSource');
 
 const cash = async command => {
 	const {amount} = command;

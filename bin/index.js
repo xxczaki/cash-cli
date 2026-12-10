@@ -59,7 +59,7 @@ if (options.api) {
 			name: 'api',
 			message: 'Choose API source:',
 			choices: [
-				{title: 'Exchange Rates API', description: 'Supports 32 currencies, does not require an API key', value: 'exchangeRates'},
+				{title: 'AllRatesToday (ECB rates)', description: 'Supports 30 currencies, does not require an API key', value: 'exchangeRates'},
 				{title: 'Fixer', description: 'Supports 170 currencies, does require an API key (free plan available)', value: 'fixer'},
 				{title: 'Currency Layer', description: 'Supports 168 currencies, does require an API key (free plan available)', value: 'currencyLayer'},
 				{title: 'Open Exchange Rates', description: 'Supports 200+ currencies, does require an API key (free plan available)', value: 'openExchangeRates'}
@@ -90,7 +90,7 @@ if (options.api) {
 		const response = await prompts(questions);
 
 		if (response.api === 'exchangeRates') {
-			await config.set('apiSource', 'https://api.exchangeratesapi.io/latest');
+			await config.delete('apiSource');
 			await config.set('apiName', 'exchangeRates');
 
 			console.log(chalk.green('\nDone! Now run `cash --help` to learn how to use this tool.\n'));

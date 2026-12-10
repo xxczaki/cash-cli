@@ -48,7 +48,7 @@ brew install cash-cli
 
 Right now, `cash-cli` supports the following APIs:
 
-- [Exchange Rates API (default)](https://exchangeratesapi.io/)
+- [AllRatesToday, ECB rates (default)](https://allratestoday.com/)
 - [Fixer](https://fixer.io/)
 - [Currency Layer](https://currencylayer.com/)
 - [Open Exchange Rates](https://openexchangerates.org/)
